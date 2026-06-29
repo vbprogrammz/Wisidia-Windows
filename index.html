@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisidia</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #titlebar {
+      height: 35px;
+      background: #1e1e1e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 10px;
+      -webkit-app-region: drag;
+    }
+    .title {
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .controls {
+      -webkit-app-region: no-drag;
+    }
+    .controls button {
+      background: transparent;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .controls button:hover {
+      background: #333;
+    }
+    #dropzone {
+      flex: 1;
+      border: 2px dashed #444;
+      margin: 20px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      color: #888;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    #dropzone.dragover {
+      border-color: #007acc;
+      color: #fff;
+    }
+    #player-controls {
+      padding: 20px;
+      background: #1e1e1e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #333;
+    }
+    #track-name {
+      font-weight: bold;
+      font-size: 14px;
+      color: #aaa;
+    }
+    #play-pause-btn {
+      background: #007acc;
+      border: none;
+      padding: 8px 16px;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #play-pause-btn:hover {
+      background: #0098ff;
+    }
+    #time-display {
+      font-family: monospace;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="titlebar">
+    <div class="title">Wisidia Media Player</div>
+    <div class="controls">
+      <button id="win-min">—</button>
+      <button id="win-max">⬜</button>
+      <button id="win-close">✕</button>
+    </div>
+  </div>
+
+  <div id="dropzone">
+    Drag & Drop Audio Files Here
+  </div>
+
+  <div id="player-controls">
+    <div id="track-info">
+      <div id="track-name">No track loaded</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <button id="play-pause-btn">Play</button>
+      <div id="time-display">0:00 / 0:00</div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
